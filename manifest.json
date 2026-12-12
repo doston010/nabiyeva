@@ -1,0 +1,29 @@
+{
+  "name": "Nabiyeva AI — Algebra va Geometriya",
+  "short_name": "Nabiyeva AI",
+  "description": "Algebra va geometriya savollariga qadam-baqadam javob beradigan o'zbekcha sun'iy intellekt yordamchisi. Gemini orqali ishlaydi.",
+  "lang": "uz",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0b0d13",
+  "theme_color": "#0b0d13",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Yangi suhbat",
+      "short_name": "Yangi suhbat",
+      "description": "Yangi suhbat boshlash",
+      "url": "./index.html?new=1",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

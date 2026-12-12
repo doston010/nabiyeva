@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d13">
+<meta name="description" content="Nabiyeva AI — algebra va geometriya bo'yicha qadam-baqadam yechim beruvchi o'zbekcha sun'iy intellekt. Chrome orqali o'rnatib olinadi (PWA).">
+<title>Nabiyeva AI — Algebra va Geometriya yordamchisi</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nabiyeva AI">
+
+<!-- Asosiy uslublar -->
+<link rel="stylesheet" href="styles.css">
+<!-- KaTeX: matematik formulalar uchun (ilova ichida, offline ham ishlaydi) -->
+<link rel="stylesheet" href="katex/katex.min.css">
+</head>
+<body>
+
+<!-- ============ Splash ============ -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-logo">N</div>
+  <div class="sp-name">Nabiyeva <span>AI</span></div>
+  <div class="sp-sub">Algebra va Geometriya yordamchisi</div>
+</div>
+
+<!-- ============ Ilova ============ -->
+<main id="chat">
+  <header class="chat-top">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div class="brand-t">
+        <div class="name">Nabiyeva <span>AI</span></div>
+        <div class="status" id="status-dot"><i></i><span>Tayyor</span></div>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <button class="icon-btn" id="install-btn" hidden title="Ilovani o'rnatish">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5A1 1 0 1 1 7.7 10.3l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
+      </button>
+      <button class="icon-btn" id="menu-btn" title="Menyu" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm0 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1zm0 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Sahna: welcome (markaz) yoki thread (suhbat) -->
+  <section id="stage">
+
+    <!-- ---- Welcome: yozish maydoni ekran markazida ---- -->
+    <div id="welcome">
+      <div class="hero">
+        <div class="hero-logo">N</div>
+        <h1 class="hero-title">Nabiyeva <span>AI</span></h1>
+        <p class="hero-sub">Algebra va geometriya savollaringizni yozing — qadam-baqadam, tushunarli, o'zbek tilida tushuntirib beraman.</p>
+
+        <div id="hero-form-slot">
+          <form id="composer-form" class="composer" autocomplete="off">
+            <div class="in-wrap">
+              <textarea id="input" rows="1" placeholder="Savolingizni yozing… (masalan: 2x + 5 = 17)" aria-label="Savol kiriting"></textarea>
+              <button type="submit" class="send" id="send-btn" title="Yuborish" aria-label="Yuborish">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.4 2.1a1 1 0 0 1 1.08-.16l16.2 8.1a1 1 0 0 1 0 1.8l-16.2 8.1A1 1 0 0 1 3.4 18l2.46-6.9H12a1 1 0 1 0 0-2H5.86L3.4 4a1 1 0 0 1-.06-1.1z"/></svg>
+              </button>
+            </div>
+            <div class="composer-meta">
+              <span class="hint">Enter — yuborish · Shift+Enter — yangi qator</span>
+              <span class="counter" id="counter">0 / 2000</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="sug-grid">
+          <button class="sug" data-q="2x + 5 = 17 tenglamani qadam-baqadam yeching">
+            <span class="sug-ic">🧮</span>
+            <span class="sug-t"><b>Tenglama yechish</b><small>2x + 5 = 17</small></span>
+          </button>
+          <button class="sug" data-q="x^2 - 7x + 12 = 0 kvadrat tenglamani diskriminant usuli bilan yeching">
+            <span class="sug-ic">📐</span>
+            <span class="sug-t"><b>Kvadrat tenglama</b><small>x² − 7x + 12 = 0</small></span>
+          </button>
+          <button class="sug" data-q="Pifagor teoremasini bayon qiling va katetlari 3 va 4 bo'lgan to'g'ri burchakli uchburchakning gipotenuzasini toping">
+            <span class="sug-ic">📏</span>
+            <span class="sug-t"><b>Pifagor teoremasi</b><small>3-4-5 uchburchak</small></span>
+          </button>
+          <button class="sug" data-q="Doiraning yuzasi va aylanasini tushuntiring, R = 7 uchun hisoblang">
+            <span class="sug-ic">⭕</span>
+            <span class="sug-t"><b>Doira yuzasi</b><small>R = 7</small></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Thread: suhbat ---- -->
+    <div id="thread" hidden>
+      <div id="messages" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ---- Dock: chat paytida forma pastga ko'chadi ---- -->
+  <div id="dock" hidden></div>
+
+  <div id="err-banner" class="err-banner" hidden>
+    <span id="err-text"></span>
+    <button class="err-close" id="err-close" aria-label="Yopish">&times;</button>
+  </div>
+</main>
+
+<!-- ============ Drawer (Menyu) ============ -->
+<div id="overlay" hidden></div>
+<aside id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="logo">N</div>
+    <div class="brand-t"><div class="name">Nabiyeva <span>AI</span></div></div>
+    <button class="icon-btn" id="close-drawer" aria-label="Menyuni yopish">&times;</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="section-title">Yangi suhbat</div>
+    <button class="drawer-btn primary" id="new-chat">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"/></svg>
+      Yangi suhbat boshlash
+    </button>
+
+    <div class="section-title">Imkoniyatlar</div>
+    <label class="drawer-item">
+      <span class="di-ic">🧮</span>
+      <span class="di-t">Qadam-baqadam yechim<small>Har bir qadam alohida tushuntiriladi</small></span>
+      <input type="checkbox" id="opt-steps" checked>
+    </label>
+    <label class="drawer-item">
+      <span class="di-ic">📐</span>
+      <span class="di-t">Rasm chizish<small>Chizmalar bilan izoh (beta)</small></span>
+      <input type="checkbox" id="opt-draw" checked>
+    </label>
+    <label class="drawer-item">
+      <span class="di-ic">✍️</span>
+      <span class="di-t">O'quv tili<small>O'zbek tilidagi izohlar</small></span>
+      <input type="checkbox" id="opt-lang" checked>
+    </label>
+
+    <div class="section-title">Suhbat tarixi</div>
+    <div id="history" class="history"><div class="hist-empty">Hozircha suhbat yo'q</div></div>
+
+    <div class="section-title">Ilova</div>
+    <a class="drawer-item link" href="README.html" target="_blank" rel="noopener">
+      <span class="di-ic">📖</span><span class="di-t">Yo'riqnoma<small>Ilovani qurilmaga o'rnatish</small></span>
+    </a>
+    <a class="drawer-item link" href="#" id="share-app">
+      <span class="di-ic">📤</span><span class="di-t">Ilovani ulashish<small>Do'stlarga havolani yuborish</small></span>
+    </a>
+    <button class="drawer-item" id="install-drawer">
+      <span class="di-ic">⬇️</span><span class="di-t">Qurilmaga o'rnatish<small>Chrome · Ishlash stoli · Telefon</small></span>
+    </button>
+    <div class="drawer-item static">
+      <span class="di-ic">ℹ️</span><span class="di-t">Nabiyeva AI v1.1<small>Gemini orqali ishlaydi · Internet kerak</small></span>
+    </div>
+  </div>
+</aside>
+
+<!-- Toast -->
+<div id="toast" hidden></div>
+
+<!-- KaTeX (ilova ichida) -->
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/contrib/auto-render.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

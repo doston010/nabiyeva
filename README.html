@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d13">
+<title>Yo'riqnoma — Nabiyeva AI</title>
+<style>
+:root {
+  --bg: #0b0d13; --bg2: #10131c; --card: #161a27; --line: #262c3d;
+  --text: #e8eaf2; --muted: #9aa1b5; --acc: #8b5cf6; --ok: #34d399; --err: #f87171;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 60px;
+}
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: rgba(16,19,28,.94); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hlogo {
+  width: 38px; height: 38px; border-radius: 11px; flex: none;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6 60%, #a855f7);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 20px; color: #fff;
+}
+.ht { flex: 1; min-width: 0; }
+.ht b { font-size: 16px; }
+.ht small { display: block; color: var(--muted); font-size: 12px; }
+.back {
+  flex: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  padding: 9px 14px; border-radius: 10px; cursor: pointer; font-size: 13.5px;
+}
+.back:hover { color: var(--text); border-color: var(--acc); }
+main { max-width: 760px; margin: 0 auto; padding: 22px 18px; }
+h2 { font-size: 21px; margin: 26px 0 10px; display: flex; align-items: center; gap: 9px; }
+h2:first-child { margin-top: 4px; }
+h2 .n {
+  width: 26px; height: 26px; border-radius: 8px; flex: none; font-size: 13px;
+  background: linear-gradient(135deg, #7c3aed, #6366f1); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+p { margin: 8px 0; color: #cdd3e4; font-size: 15px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin: 12px 0;
+}
+.card b { color: #fff; }
+.steps { list-style: none; counter-reset: st; }
+.steps li {
+  counter-increment: st; position: relative; padding: 10px 12px 10px 44px;
+  border-radius: 10px; margin: 6px 0; background: var(--bg2); border: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.steps li::before {
+  content: counter(st); position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 8px;
+  background: linear-gradient(135deg, #7c3aed, #6366f1); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12.5px;
+}
+kbd {
+  background: #222839; border: 1px solid #363d52; border-bottom-width: 2px;
+  border-radius: 6px; padding: 1px 7px; font-size: 12.5px; font-family: inherit; color: #e8eaf2;
+}
+.tag { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 2px 10px; margin-right: 6px; vertical-align: 1px; }
+.tag.b { background: rgba(99,102,241,.18); color: #a5b4fc; border: 1px solid rgba(99,102,241,.4); }
+.tag.g { background: rgba(52,211,153,.12); color: #6ee7b7; border: 1px solid rgba(52,211,153,.35); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+.keybox { margin-top: 10px; }
+.keyrow { display: flex; gap: 8px; flex-wrap: wrap; }
+input#key-input {
+  flex: 1; min-width: 220px;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--text); padding: 11px 14px; font-size: 14px; font-family: ui-monospace, monospace;
+  outline: none;
+}
+input#key-input:focus { border-color: var(--acc); }
+button#key-save {
+  border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer;
+  background: linear-gradient(135deg, #7c3aed, #6366f1); color: #fff; font-weight: 700; font-size: 14px;
+}
+button#key-del {
+  border: 1px solid rgba(248,113,113,.4); border-radius: 10px; padding: 11px 14px; cursor: pointer;
+  background: rgba(248,113,113,.08); color: #fca5a5; font-size: 14px;
+}
+#key-status { font-size: 13px; margin-top: 10px; }
+#key-status.ok { color: var(--ok); }
+#key-status.bad { color: var(--err); }
+.note { font-size: 13px; color: var(--muted); }
+.note a { color: #a5b4fc; }
+.grid2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.mini { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+td, th { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { background: var(--bg2); }
+.tblwrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hlogo">N</div>
+  <div class="ht"><b>Nabiyeva AI</b><small>Yo'riqnoma va sozlamalar</small></div>
+  <button class="back" onclick="location.href='index.html'">← Qaytish</button>
+</header>
+<main>
+
+<h2><span class="n">1</span> Bu nima?</h2>
+<div class="card">
+  <p><b>Nabiyeva AI</b> — algebra va geometriya savollariga <b>o'zbek tilida</b>, <b>qadam-baqadam</b> javob beradigan sun'iy intellekt yordamchisi. U Google <b>Gemini</b> modeli orqali ishlaydi va xuddi oddiy saytday ochiq, lekin bir marta o'rnatilsa — <b>alohida ilova</b> kabi ishlaydi (Bosh ekran ikonkasi, oyna, offline ochilish).</p>
+  <p class="note">Imkoniyatlari: qadam-baqadam yechim · formulalar (KaTeX) · avtomatik geometrik chizmalar · suhbat tarixi (qurilmada saqlanadi).</p>
+</div>
+
+<h2><span class="n">2</span> Qurilmaga qanday o'rnatiladi?</h2>
+<div class="grid2">
+  <div class="card">
+    <b>💻 Kompyuterda (Chrome / Edge)</b>
+    <ol class="steps">
+      <li>Ilovani Chrome da oching</li>
+      <li>Manzil panelining o'ng tomonidagi <kbd>⊕ O'rnatish</kbd> tugmasini bosing</li>
+      <li><kbd>O'rnatish</kbd> ni tasdiqlang — tayyor!</li>
+    </ol>
+    <p class="mini">Yoki menyudan ⬇️ belgisini bosing. Ishlash stolida va Bosh menyuda ikonka paydo bo'ladi.</p>
+  </div>
+  <div class="card">
+    <b>📱 Telefonda (Android — Chrome)</b>
+    <ol class="steps">
+      <li>Chrome da saytni oching</li>
+      <li>Yuqoridagi <kbd>⋮</kbd> menyuni oching</li>
+      <li><kbd>O'rnatish</kbd> / <kbd>Ilovani o'rnatish</kbd> ni bosing</li>
+    </ol>
+    <p class="mini">Bosh ekranda ikonka paydo bo'ladi, tarmoqsiz ham ochiladi.</p>
+  </div>
+</div>
+<div class="card" style="margin-top:10px">
+  <b>🍎 iPhone / iPad (Safari)</b>
+  <ol class="steps">
+    <li>Safari da saytni oching</li>
+    <li>Pastagi <kbd>Ulashish</kbd> tugmasini bosing</li>
+    <li><kbd>Bosh ekranga qo'shish</kbd> → <kbd>Qo'shish</kbd></li>
+  </ol>
+</div>
+
+<h2><span class="n">3</span> AI kaliti sozlamalari</h2>
+<div class="card">
+  <p>Ilova Gemini AI bilan ishlaydi. Agar «AI ga ulanmadi» yoki «kalit kerak» degan xato chiqsa, o'zingizning <b>bepul</b> kalitingizni qo'shing:</p>
+  <ol class="steps">
+    <li><a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> ga kiring (Google hisobi bilan)</li>
+    <li><b>Get API key</b> → <b>Create API key</b> ni bosing va kalitni nusxalang</li>
+    <li>Pastdagi maydonga qo'yib, <b>Saqlash</b> ni bosing</li>
+  </ol>
+  <div class="keybox">
+    <div class="keyrow">
+      <input id="key-input" type="text" placeholder="AIza... ko'rinishidagi kalitni shu yerga qo'ying" autocomplete="off" spellcheck="false">
+      <button id="key-save">Saqlash</button>
+      <button id="key-del">Tozalash</button>
+    </div>
+    <p id="key-status"></p>
+    <p class="note">Kalit faqat <b>shu qurilmangizda</b> (brauzer xotirasida) saqlanadi — hech kimga yuborilmaydi. Har bir Google hisobi uchun kunlik bepul limit bor.</p>
+  </div>
+</div>
+
+<h2><span class="n">4</span> Qanday ishlatiladi?</h2>
+<div class="card">
+  <ul class="steps">
+    <li>Savolni o'zbek tilida yozing: <b>«2x + 5 = 17 tenglamani yeching»</b></li>
+    <li>Kvadrat belgisi o'rniga <b>^</b> yozing: <b>x^2 - 7x + 12 = 0</b></li>
+    <li>Pastdagi namuna savollar (chiplar) ham bor</li>
+    <li>Menyu (☰) dan: yangi suhbat, tarix, rejimlar</li>
+  </ul>
+</div>
+
+<h2><span class="n">5</span> Tarmoqsiz ishlashi</h2>
+<div class="card">
+  <p>Ilova bir marta ochilgach, <b>internet yo'q bo'lsa ham</b> ochiladi: interfeys, formulalar va tarix shu qurilmada turadi. Faqat <b>yangi savol yuborish</b> uchun internet kerak (javobni Gemini yozadi).</p>
+</div>
+
+<h2><span class="n">6</span> Mahfiylik</h2>
+<div class="card">
+  <p class="note">Suhbatlar faqat qurilmangizda (localStorage) saqlanadi. Savollaringiz javob olish uchun Google Gemini serveriga yuboriladi — boshqa hech qayerga emas. O'chirish: menyu → tarix → 🗑.</p>
+</div>
+
+<hr>
+<p class="note" style="text-align:center">Nabiyeva AI v1.0 · Gemini 2.0 Flash · KaTeX 0.16 · PWA</p>
+</main>
+
+<script>
+(function () {
+  var K = "nabiyeva_user_key_v1";
+  var input = document.getElementById("key-input");
+  var status = document.getElementById("key-status");
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+  if (saved) {
+    input.value = "•••••••••••• (saqlangan kalit bor)";
+    status.className = "ok";
+    status.textContent = "✅ Kalit saqlangan. Ilova o'sha kalit bilan ishlaydi.";
+  }
+  document.getElementById("key-save").addEventListener("click", function () {
+    var v = input.value.trim();
+    if (!v || /^•/.test(v)) { status.className = ""; status.textContent = "Yangi kalitni kiriting."; return; }
+    if (!/^[A-Za-z0-9._-]{20,}$/.test(v)) { status.className = "bad"; status.textContent = "Kalit ko'rinishi noto'g'ri (kamida 20 belgi)."; return; }
+    try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {}
+    input.value = "•••••••••••• (saqlangan kalit bor)";
+    status.className = "ok";
+    status.textContent = "✅ Saqlandi! Endi index.html ga qaytib, yangi savol yuboring (sahifani yangilash shart emas, lekin F5 bosish ma'qul).";
+  });
+  document.getElementById("key-del").addEventListener("click", function () {
+    try { localStorage.removeItem(K); } catch (e) {}
+    input.value = "";
+    status.className = "";
+    status.textContent = "Kalit o'chirildi — ilova standart kalit bilan ishlashga harakat qiladi.";
+  });
+})();
+</script>
+</body>
+</html>
