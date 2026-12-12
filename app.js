@@ -17,7 +17,7 @@ const LS = {
 };
 
 const CONFIG = {
-  model: "gemini-2.0-flash",
+  model: "gemini-3.8-flash",
   maxTurns: 8,
   maxChars: 2000,
   temperature: 0.4

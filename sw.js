@@ -1,5 +1,5 @@
 /* Nabiyeva AI — Service Worker (offline cache, PWA) */
-const CACHE = "nabiyeva-ai-v1.1.1";
+const CACHE = "nabiyeva-ai-v1.1.2";
 const CORE = [
   "./",
   "./index.html",
@@ -46,6 +46,9 @@ self.addEventListener("fetch", (e) => {
 
   /* Gemini API so'rovlari hech qachon cache qilinmaydi */
   if (url.hostname.includes("googleapis.com")) return;
+
+  /* API and dynamic endpoints are never cached */
+  if (url.origin === location.origin && url.pathname.startsWith("/api/")) return;
 
   /* navigatsiya: network-first, offline bo'lsa cached index.html */
   if (req.mode === "navigate") {
